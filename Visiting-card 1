@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hafez Israfil Mollah - Digital Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Poppins', sans-serif; background:#e0e5ec; display:flex; justify-content:center; align-items:center; min-height:100vh; }
+
+  .card {
+    background:#e0e5ec;
+    border-radius:25px;
+    padding:30px;
+    width:350px;
+    text-align:center;
+    box-shadow: 8px 8px 20px #babecc, -8px -8px 20px #ffffff;
+  }
+  .card:hover { transform: translateY(-8px); transition:0.3s; }
+
+  .profile-img {
+    width:120px; height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:20px;
+    border:6px solid #e0e5ec;
+    box-shadow: inset 5px 5px 10px #babecc, inset -5px -5px 10px #ffffff;
+  }
+
+  .name { font-size:1.5rem; font-weight:600; margin-bottom:5px; color:#333; }
+  .title { font-size:1rem; color:#666; margin-bottom:20px; }
+
+  .contact-info { text-align:left; margin-bottom:20px; }
+  .contact-info p { margin:8px 0; font-size:0.95rem; color:#444; display:flex; align-items:center; }
+  .contact-info p i { margin-right:10px; color:#555; }
+
+  .social-links { display:flex; justify-content:center; gap:15px; margin-bottom:20px; }
+  .social-links a {
+    display:inline-flex; justify-content:center; align-items:center;
+    width:40px; height:40px;
+    background:#e0e5ec;
+    border-radius:50%;
+    box-shadow:5px 5px 10px #babecc, -5px -5px 10px #ffffff;
+    text-decoration:none; color:#555; font-size:1.2rem; transition:all 0.3s;
+  }
+  .social-links a:hover {
+    box-shadow: inset 5px 5px 10px #babecc, inset -5px -5px 10px #ffffff;
+    color:#000;
+  }
+
+  .btn {
+    display:inline-block;
+    padding:12px 25px;
+    border-radius:50px;
+    background:#e0e5ec;
+    box-shadow:5px 5px 15px #babecc, -5px -5px 15px #ffffff;
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+    transition:all 0.3s;
+  }
+  .btn:hover { box-shadow: inset 5px 5px 15px #babecc, inset -5px -5px 15px #ffffff; }
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="card">
+  <!-- Profile Image -->
+  <img src="https://via.placeholder.com/150" alt="Profile" class="profile-img">
+
+  <!-- Name & Title -->
+  <div class="name">Hafez Israfil Mollah</div>
+  <div class="title">Content Creator</div>
+
+  <!-- Contact Info -->
+  <div class="contact-info">
+    <p><i class="fas fa-phone"></i> 01337511818</p>
+    <p><i class="fas fa-envelope"></i> hafezisrafilmollah406@gmail.com</p>
+  </div>
+
+  <!-- Social Links -->
+  <div class="social-links">
+    <a href="https://www.facebook.com/hafez.israfil.mollah" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+    <a href="#" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+  </div>
+
+  <!-- Save Contact Button -->
+  <a href="#" class="btn" id="downloadVcf">Save Contact</a>
+</div>
+
+<script>
+  // VCF Download
+  const vcfData = `BEGIN:VCARD
+VERSION:3.0
+FN:Hafez Israfil Mollah
+TITLE:Content Creator
+TEL;TYPE=CELL:01337511818
+EMAIL:hafezisrafilmollah406@gmail.com
+END:VCARD`;
+
+  document.getElementById('downloadVcf').addEventListener('click', function(){
+    const blob = new Blob([vcfData], { type: 'text/vcard' });
+    const link = document.createElement('a');
+    link.href = window.URL.createObjectURL(blob);
+    link.download = 'Hafez_Israfil_Mollah.vcf';
+    link.click();
+  });
+</script>
+
+</body>
+</html>
